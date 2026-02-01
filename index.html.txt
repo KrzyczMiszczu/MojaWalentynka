@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine</title>
+<style>
+  body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    font-family: Arial, sans-serif;
+    position: relative;
+    overflow: hidden;
+  }
+
+  button {
+    padding: 15px 30px;
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  #no-button {
+    position: absolute;
+  }
+</style>
+</head>
+<body>
+
+<button id="yes-button" onclick="handleYesClick()">TAK ❤️</button>
+<button id="no-button" onclick="handleNoClick()">NIE 💔</button>
+
+<script>
+  let messageIndex = 0;
+
+  const messages = [
+    "Na pewno?",
+    "Ej serio?",
+    "No Olczix nooo",
+    "Weź nie bądź taka",
+    "Ostatnia szansa 😏",
+    "Dobra, kliknij TAK"
+  ];
+
+  function handleNoClick() {
+    const noButton = document.getElementById("no-button");
+    const yesButton = document.getElementById("yes-button");
+
+    // zmiana tekstu
+    noButton.textContent = messages[messageIndex];
+    messageIndex = (messageIndex + 1) % messages.length;
+
+    // uciekanie
+    const maxX = window.innerWidth - noButton.offsetWidth;
+    const maxY = window.innerHeight - noButton.offsetHeight;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noButton.style.left = randomX + "px";
+    noButton.style.top = randomY + "px";
+
+    // powiększanie TAK
+    const currentSize = parseFloat(
+      window.getComputedStyle(yesButton).fontSize
+    );
+    yesButton.style.fontSize = (currentSize * 1.3) + "px";
+  }
+
+  function handleYesClick() {
+    alert("Wiedziałem 😌❤️");
+    // albo przekierowanie:
+    // window.location.href = "yes_page.html";
+  }
+</script>
+
+</body>
+</html>
